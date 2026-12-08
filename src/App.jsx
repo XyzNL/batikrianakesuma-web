@@ -9,6 +9,7 @@ import CatalogPage from "./pages/CatalogPage";
 import ProductDetailPage from "./pages/ProductDetailPage";
 import CartPage from "./pages/CartPage";
 import CheckoutPage from "./pages/CheckoutPage";
+import AboutUsPage from "./pages/AboutUsPage"; // <-- Pastikan baris ini ada
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -42,6 +43,8 @@ function AppContent() {
           <Route path="/produk/:id" element={<ProductDetailPage />} />
           <Route path="/keranjang" element={<CartPage />} />
           <Route path="/checkout" element={<CheckoutPage />} />
+          <Route path="/about-us" element={<AboutUsPage />} />{" "}
+          {/* <-- Pastikan baris ini ada */}
           <Route path="*" element={<HomePage />} />
         </Routes>
       </main>

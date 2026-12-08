@@ -4,7 +4,9 @@ import {
   ArrowRight,
   Heart,
   Menu,
+  MessageCircle,
   MessageSquare,
+  Phone,
   Search,
   ShoppingBag,
   X,
@@ -64,17 +66,20 @@ export default function Navbar() {
   return (
     <>
       <header className="sticky top-0 z-30 bg-[#FAF8F5]/95 backdrop-blur border-b border-[#E8E3DC]/70">
+        {/* Announcement Bar */}
         <div className="bg-[#181818] text-[#FAF8F5]/85 text-[10px] sm:text-[11px] tracking-[0.22em] text-center py-2 px-4 uppercase">
           Warisan Solo, untuk Setiap Generasi
         </div>
 
+        {/* Main Navbar */}
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14 h-[72px] lg:h-20 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 sm:gap-3">
+          {/* Grup Kiri: Hamburger (Desktop & Mobile) + Brand Logo */}
+          <div className="flex items-center gap-2 sm:gap-3.5">
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
               aria-label="Buka menu navigasi"
-              className="lg:hidden min-w-[40px] min-h-[40px] -ml-1.5 flex items-center justify-center text-[#1A1A1A] cursor-pointer"
+              className="min-w-[40px] min-h-[40px] -ml-1.5 flex items-center justify-center text-[#1A1A1A] hover:text-[#B8924A] transition-colors cursor-pointer"
             >
               <Menu className="w-5 h-5 stroke-[1.6]" />
             </button>
@@ -89,6 +94,7 @@ export default function Navbar() {
             </Link>
           </div>
 
+          {/* Navigasi Tengah (Desktop) */}
           <nav className="hidden lg:flex items-center gap-10 text-[13px] tracking-wide text-[#1A1A1A]">
             <Link
               to="/katalog"
@@ -96,13 +102,12 @@ export default function Navbar() {
             >
               Koleksi Wanita
             </Link>
-            <button
-              type="button"
-              onClick={() => handleGoToSection("cerita-kami")}
-              className="hover:text-[#B8924A] transition-colors cursor-pointer"
+            <Link
+              to="/about-us"
+              className="hover:text-[#B8924A] transition-colors"
             >
-              Cerita Kami
-            </button>
+              About Us
+            </Link>
             <button
               type="button"
               onClick={() => handleGoToSection("konsultasi")}
@@ -112,7 +117,9 @@ export default function Navbar() {
             </button>
           </nav>
 
+          {/* Grup Ikon Kanan */}
           <div className="flex items-center gap-1 sm:gap-2.5">
+            {/* Tombol Bulat Emas Asisten Riana */}
             <button
               type="button"
               onClick={() => setIsChatOpen(true)}
@@ -122,6 +129,7 @@ export default function Navbar() {
               <MessageSquare className="w-[18px] h-[18px] stroke-[1.8]" />
             </button>
 
+            {/* Search */}
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
@@ -131,6 +139,7 @@ export default function Navbar() {
               <Search className="w-[18px] h-[18px] stroke-[1.6]" />
             </button>
 
+            {/* Wishlist (Desktop) */}
             <button
               type="button"
               onClick={() => setIsWishlistOpen(true)}
@@ -145,6 +154,7 @@ export default function Navbar() {
               )}
             </button>
 
+            {/* Tas Belanja */}
             <Link
               to="/keranjang"
               aria-label="Tas belanja"
@@ -159,23 +169,24 @@ export default function Navbar() {
         </div>
       </header>
 
+      {/* Navigation Drawer (Desktop & Mobile) */}
       {drawerOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden flex">
+        <div className="fixed inset-0 z-50 flex">
           <div
             className="fixed inset-0 bg-black/45 animate-fade-in"
             onClick={() => setDrawerOpen(false)}
           />
-          <div className="relative w-[88vw] max-w-[340px] bg-[#FAF8F5] h-full px-7 py-7 flex flex-col justify-between overflow-y-auto shadow-2xl animate-slide-left">
+          <div className="relative w-[88vw] max-w-[360px] bg-[#FAF8F5] h-full px-7 sm:px-8 py-8 flex flex-col justify-between overflow-y-auto shadow-2xl animate-slide-left">
             <div>
               <div className="flex items-start justify-between gap-4">
-                <span className="font-editorial text-[26px] leading-tight text-[#1A1A1A] font-normal">
+                <span className="font-editorial text-[26px] sm:text-[28px] leading-tight text-[#1A1A1A] font-normal">
                   Batik Riana Kesuma
                 </span>
                 <button
                   type="button"
                   onClick={() => setDrawerOpen(false)}
                   aria-label="Tutup menu"
-                  className="min-w-[36px] min-h-[36px] -mr-2 -mt-1 flex items-center justify-center text-[#1A1A1A] cursor-pointer"
+                  className="min-w-[36px] min-h-[36px] -mr-2 -mt-1 flex items-center justify-center text-[#1A1A1A] hover:text-[#B8924A] transition-colors cursor-pointer"
                 >
                   <X className="w-4 h-4 stroke-[1.6]" />
                 </button>
@@ -185,7 +196,7 @@ export default function Navbar() {
                 Dari Solo, dengan Cinta
               </p>
 
-              <nav className="mt-9 pl-2 flex flex-col gap-6 text-[15px] text-[#1A1A1A]">
+              <nav className="mt-10 pl-2 flex flex-col gap-7 text-[15px] text-[#1A1A1A]">
                 <Link
                   to="/"
                   onClick={() => setDrawerOpen(false)}
@@ -204,14 +215,14 @@ export default function Navbar() {
                   <ArrowRight className="w-3.5 h-3.5 stroke-[1.6] transition-transform duration-300 group-hover:translate-x-1" />
                 </Link>
 
-                <button
-                  type="button"
-                  onClick={() => handleGoToSection("cerita-kami")}
-                  className="group inline-flex items-center gap-2.5 text-left hover:text-[#B8924A] transition-colors cursor-pointer"
+                <Link
+                  to="/about-us"
+                  onClick={() => setDrawerOpen(false)}
+                  className="group inline-flex items-center gap-2.5 hover:text-[#B8924A] transition-colors"
                 >
-                  <span>Cerita Kami</span>
+                  <span>About Us</span>
                   <ArrowRight className="w-3.5 h-3.5 stroke-[1.6] transition-transform duration-300 group-hover:translate-x-1" />
-                </button>
+                </Link>
 
                 <button
                   type="button"
@@ -236,21 +247,24 @@ export default function Navbar() {
               </nav>
             </div>
 
-            <div className="pt-12 space-y-8">
-              <div className="space-y-3">
+            <div className="pt-10 space-y-8">
+              {/* Garis Pemisah + Tombol Kontak Berikon */}
+              <div className="border-t border-[#BFB6A8] pt-6 space-y-3">
                 <a
                   href="https://wa.me/6281234567890"
                   target="_blank"
                   rel="noreferrer"
-                  className="group w-full min-h-[48px] px-5 border border-[#DFD8CC] hover:border-[#1A1A1A] flex items-center gap-2.5 text-sm text-[#1A1A1A] transition-colors"
+                  className="group w-full min-h-[50px] px-4 border border-[#DFD8CC] hover:border-[#1A1A1A] flex items-center gap-3 text-sm text-[#1A1A1A] transition-colors"
                 >
+                  <MessageCircle className="w-[18px] h-[18px] stroke-[1.6] text-[#1A1A1A]" />
                   <span>WhatsApp</span>
                   <ArrowRight className="w-3.5 h-3.5 stroke-[1.6] transition-transform duration-300 group-hover:translate-x-1" />
                 </a>
                 <a
                   href="tel:+62215551234"
-                  className="group w-full min-h-[48px] px-5 border border-[#DFD8CC] hover:border-[#1A1A1A] flex items-center gap-2.5 text-sm text-[#1A1A1A] transition-colors"
+                  className="group w-full min-h-[50px] px-4 border border-[#DFD8CC] hover:border-[#1A1A1A] flex items-center gap-3 text-sm text-[#1A1A1A] transition-colors"
                 >
+                  <Phone className="w-[18px] h-[18px] stroke-[1.6] text-[#1A1A1A]" />
                   <span>Telepon</span>
                   <ArrowRight className="w-3.5 h-3.5 stroke-[1.6] transition-transform duration-300 group-hover:translate-x-1" />
                 </a>
@@ -266,6 +280,7 @@ export default function Navbar() {
         </div>
       )}
 
+      {/* Modal Wishlist Anda */}
       {isWishlistOpen && (
         <div
           onClick={() => setIsWishlistOpen(false)}
@@ -275,6 +290,7 @@ export default function Navbar() {
             onClick={(e) => e.stopPropagation()}
             className="bg-[#FAF8F5] w-full max-w-md h-[88vh] sm:h-[640px] max-h-[90vh] px-6 sm:px-8 py-7 flex flex-col justify-between shadow-2xl border border-[#E8E3DC] animate-slide-up"
           >
+            {/* Header & Daftar Item */}
             <div className="flex flex-col flex-1 min-h-0">
               <div className="flex items-start justify-between gap-4">
                 <h2 className="font-editorial text-[30px] sm:text-[34px] leading-tight text-[#1A1A1A] font-normal">
@@ -294,6 +310,7 @@ export default function Navbar() {
                 Simpan pilihan yang ingin Anda kenakan nanti.
               </p>
 
+              {/* Daftar Produk Tersimpan */}
               <div className="flex-1 overflow-y-auto mt-7 -space-y-px pr-0.5">
                 {wishlistedProducts.length === 0 ? (
                   <div className="border border-[#DFD8CC] px-5 py-6 text-xs text-[#7A746C] leading-relaxed">
@@ -330,6 +347,7 @@ export default function Navbar() {
               </div>
             </div>
 
+            {/* Tombol CTA Bawah */}
             <div className="pt-5">
               <button
                 type="button"
@@ -347,6 +365,7 @@ export default function Navbar() {
         </div>
       )}
 
+      {/* Live Search Overlay */}
       {searchOpen && (
         <div
           onClick={() => {

@@ -10,8 +10,10 @@ export default function HomePage() {
 
   return (
     <div>
+      {/* 1. Hero Full-Bleed Split Editorial */}
       <section className="bg-[#FAF8F5]">
         <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-2 min-h-[620px] lg:min-h-[680px]">
+          {/* Kolom Kiri (Teks & CTA) */}
           <div className="order-2 lg:order-1 flex flex-col justify-between px-6 sm:px-12 lg:px-20 py-12 lg:py-16">
             <div className="my-auto py-4 lg:py-8 space-y-6">
               <p className="text-[11px] uppercase tracking-[0.22em] text-[#7A746C]">
@@ -29,10 +31,10 @@ export default function HomePage() {
               <div className="pt-3">
                 <Link
                   to="/katalog"
-                  className="inline-flex items-center justify-center gap-3 bg-[#1A1A1A] text-white px-9 py-4 text-xs sm:text-[13px] tracking-wide hover:bg-[#B8924A] transition-colors min-h-[48px]"
+                  className="group inline-flex items-center justify-center gap-3 bg-[#1A1A1A] text-white px-9 py-4 text-xs sm:text-[13px] tracking-wide hover:bg-[#B8924A] transition-colors min-h-[48px]"
                 >
-                  Jelajahi koleksi
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <span>Jelajahi koleksi</span>
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                 </Link>
               </div>
             </div>
@@ -42,6 +44,7 @@ export default function HomePage() {
             </p>
           </div>
 
+          {/* Kolom Kanan (Visual Portrait Full-Height) */}
           <div className="order-1 lg:order-2 relative bg-[#EAE4D8] min-h-[420px] lg:min-h-full overflow-hidden flex items-end justify-center">
             <img
               src={PRODUCTS[0].images[0]}
@@ -55,6 +58,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* 2. Keanggunan Pilihan (Latar Putih) */}
       <section className="bg-white py-16 lg:py-24">
         <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-20">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
@@ -68,9 +72,10 @@ export default function HomePage() {
             </div>
             <Link
               to="/katalog"
-              className="inline-flex items-center justify-center gap-2 bg-[#FAF8F5] hover:bg-[#F1ECE2] text-[#1A1A1A] px-6 py-3 text-xs tracking-wide transition-colors self-start sm:self-auto min-h-[44px]"
+              className="group inline-flex items-center justify-center gap-2 bg-[#FAF8F5] hover:bg-[#F1ECE2] text-[#1A1A1A] px-6 py-3 text-xs tracking-wide transition-colors self-start sm:self-auto min-h-[44px]"
             >
-              Lihat semua <ArrowRight className="w-3.5 h-3.5" />
+              <span>Lihat semua</span>
+              <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
           </div>
 
@@ -82,6 +87,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* 3. Cerita Kami (Split 2 Kolom Editorial -> mengarah ke /about-us) */}
       <section id="cerita-kami" className="bg-[#FAF8F5] py-20 lg:py-28">
         <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-20 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 items-center">
           <div>
@@ -102,16 +108,17 @@ export default function HomePage() {
               merawatnya dalam siluet yang dekat dengan kehidupan Anda hari ini.
             </p>
             <Link
-              to="/katalog"
-              className="inline-flex items-center justify-center gap-3 border border-[#D8D1C5] bg-transparent hover:border-[#1A1A1A] text-[#1A1A1A] px-9 py-4 text-xs sm:text-[13px] tracking-wide transition-colors min-h-[48px]"
+              to="/about-us"
+              className="group inline-flex items-center justify-center gap-3 border border-[#D8D1C5] bg-transparent hover:border-[#1A1A1A] text-[#1A1A1A] px-9 py-4 text-xs sm:text-[13px] tracking-wide transition-colors min-h-[48px]"
             >
-              Kenali cerita kami
-              <ArrowRight className="w-3.5 h-3.5" />
+              <span>Kenali cerita kami</span>
+              <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
           </div>
         </div>
       </section>
 
+      {/* 4. Konsultasi (Split Kiri–Kanan, menyatu langsung ke Footer) */}
       <section id="konsultasi" className="bg-[#F2EDE4] py-20 lg:py-24">
         <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-20 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
           <div className="space-y-4">
@@ -126,10 +133,10 @@ export default function HomePage() {
           <button
             type="button"
             onClick={() => setIsChatOpen(true)}
-            className="inline-flex items-center justify-center gap-3 bg-white border border-[#E2DCD0] hover:border-[#1A1A1A] text-[#1A1A1A] px-10 py-4 text-xs sm:text-[13px] tracking-wide transition-colors min-h-[50px] self-start lg:self-auto cursor-pointer"
+            className="group inline-flex items-center justify-center gap-3 bg-white border border-[#E2DCD0] hover:border-[#1A1A1A] text-[#1A1A1A] px-10 py-4 text-xs sm:text-[13px] tracking-wide transition-colors min-h-[50px] self-start lg:self-auto cursor-pointer"
           >
-            Konsultasi dengan Riana
-            <ArrowRight className="w-3.5 h-3.5" />
+            <span>Konsultasi dengan Riana</span>
+            <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
           </button>
         </div>
       </section>
